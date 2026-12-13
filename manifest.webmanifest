@@ -1,0 +1,10 @@
+{
+  "name": "Holo Player",
+  "short_name": "Holo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#151719",
+  "theme_color": "#151719",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

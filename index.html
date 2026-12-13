@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151719">
+<title>Holo Player</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Sprite de iconos: se reutilizan con <use>, cero imágenes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2.05 2.05L4 18.6 5.4 20 17.95 7.45 20 9.5V4zM14.8 13.4l-1.4 1.4 3.15 3.15L14.5 20H20v-5.5l-2.05 2.05z"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zM17 17H7v-3l-4 4 4 4v-3h12v-6h-2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 17.3 6.2 3.7-1.6-7.1L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2l5.5 4.7L5.8 21z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM16.5 12A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></symbol>
+  <symbol id="i-kebab" viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M3 5h12v2H3zM3 11h9v2H3zM3 17h8v2H3zM21 9.4l-1.4-1.4-5.1 5.1-2.4-2.4-1.4 1.4 3.8 3.8z"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path d="M5 4h2v16H5zM11 4h2v16h-2zM17 4h2v16h-2z" opacity=".35"/><path d="M3.5 13h5v3h-5zM9.5 6h5v3h-5zM15.5 10h5v3h-5z"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M15 6H3v2h12zm0 4H3v2h12zM3 16h8v-2H3zm14-10v8.2a3 3 0 1 0 1.8 2.8V8h3V6z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 13a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ============ PANTALLA 1: REPRODUCCIÓN ============ -->
+  <section id="screen-player" class="screen active" aria-label="Reproduciendo">
+    <header class="topbar">
+      <div class="topbar-side"></div>
+      <div class="topbar-info">
+        <span class="dim" id="p-artist"></span>
+        <strong id="p-title"></strong>
+        <span class="dim" id="p-album"></span>
+      </div>
+      <button class="topbar-side" data-act="mute" id="btn-vol" aria-label="Silenciar">
+        <svg class="ic"><use href="#i-volume"/></svg>
+      </button>
+    </header>
+
+    <main class="stage">
+      <div class="cover art" id="cover" data-act="go-songs" role="img" aria-label="Carátula">
+        <div class="cover-count" id="p-count"></div>
+      </div>
+    </main>
+
+    <div class="seek-wrap">
+      <div class="seek" id="seek" role="slider" aria-label="Progreso" tabindex="0">
+        <div class="seek-track"><div class="seek-fill" id="seek-fill"></div></div>
+        <div class="seek-knob" id="seek-knob"></div>
+      </div>
+      <div class="times"><span id="t-cur">00:00</span><span id="t-dur">00:00</span></div>
+    </div>
+
+    <div class="secondary">
+      <button class="flat" data-act="shuffle" id="btn-shuffle" aria-label="Aleatorio"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+      <span class="grow"></span>
+      <button class="flat" data-act="fav" id="btn-fav" aria-label="Favorito"><svg class="ic"><use href="#i-star"/></svg></button>
+      <button class="flat" data-act="repeat" id="btn-repeat" aria-label="Repetir"><svg class="ic"><use href="#i-repeat"/></svg></button>
+    </div>
+
+    <nav class="controls">
+      <button class="btn" data-act="eq" aria-label="Ecualizador"><svg class="ic"><use href="#i-eq"/></svg></button>
+      <button class="btn" data-act="prev" aria-label="Anterior"><svg class="ic"><use href="#i-prev"/></svg></button>
+      <button class="btn btn-main" data-act="toggle" aria-label="Reproducir / pausar"><svg class="ic" data-play-icon><use href="#i-play"/></svg></button>
+      <button class="btn" data-act="next" aria-label="Siguiente"><svg class="ic"><use href="#i-next"/></svg></button>
+      <button class="btn" data-act="go-songs" aria-label="Lista"><svg class="ic"><use href="#i-queue"/></svg></button>
+    </nav>
+  </section>
+
+  <!-- ============ PANTALLA 2: LISTA DE CANCIONES ============ -->
+  <section id="screen-songs" class="screen" aria-label="Canciones">
+    <header class="navbar">
+      <button class="flat nav-back" data-act="go-player" aria-label="Volver"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="nav-title"><span class="dim" id="l-artist"></span><strong id="l-album"></strong></div>
+      <button class="flat" data-act="search" aria-label="Buscar"><svg class="ic"><use href="#i-search"/></svg></button>
+      <button class="flat" data-act="select" aria-label="Seleccionar"><svg class="ic"><use href="#i-check"/></svg></button>
+    </header>
+
+    <div class="album-head">
+      <div class="thumb art"></div>
+      <div class="album-info">
+        <span class="dim" id="l-summary"></span>
+        <div class="album-btns">
+          <button class="bevel" data-act="shuffle-all"><svg class="ic sm"><use href="#i-shuffle"/></svg>Reproducción aleatoria</button>
+          <button class="bevel" data-act="play-all"><svg class="ic sm"><use href="#i-play"/></svg>Reproducir todo</button>
+        </div>
+      </div>
+    </div>
+
+    <ul id="list" class="list"></ul>
+
+    <div class="mini" id="mini">
+      <div class="thumb art sm" data-act="go-player"></div>
+      <div class="mini-info" data-act="go-player">
+        <strong id="m-title"></strong>
+        <span class="dim" id="m-artist"></span>
+      </div>
+      <button class="btn btn-mini" data-act="toggle" aria-label="Reproducir / pausar"><svg class="ic" data-play-icon><use href="#i-play"/></svg></button>
+      <button class="btn btn-mini-next" data-act="next" aria-label="Siguiente"><svg class="ic"><use href="#i-next"/></svg></button>
+    </div>
+
+    <nav class="tabbar">
+      <button class="tab" data-tab="biblioteca"><svg class="ic"><use href="#i-note"/></svg>Biblioteca</button>
+      <button class="tab" data-tab="albumes"><svg class="ic"><use href="#i-disc"/></svg>Álbumes</button>
+      <button class="tab active" data-tab="canciones"><svg class="ic"><use href="#i-note"/></svg>Canciones</button>
+      <button class="tab" data-tab="listas"><svg class="ic"><use href="#i-queue"/></svg>Listas</button>
+      <button class="tab" data-tab="ajustes"><svg class="ic"><use href="#i-gear"/></svg>Ajustes</button>
+    </nav>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <input type="file" id="file-input" accept="audio/*" multiple hidden>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
